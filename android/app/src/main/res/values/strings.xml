@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">OmniClalc</string>
+    <string name="title_activity_main">OmniClalc</string>
+    <string name="package_name">com.omniclalc.app</string>
+    <string name="custom_url_scheme">com.omniclalc.app</string>
+</resources>

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-web.zip
+release-key.keystore
+.env
+.DS_Store
