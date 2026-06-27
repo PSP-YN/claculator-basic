@@ -14,23 +14,23 @@ import { useCalculatorStore } from '../stores/calculatorStore';
 import { useMobileStore } from '../stores/mobileStore';
 import { cn } from '../lib/utils';
 
-const CalculatorButton = ({ 
-  children, 
-  onClick, 
-  variant = 'default',
-  className,
-  colSpan = 1,
-  rowSpan = 1,
-  icon: Icon
-}: { 
+interface CalcButtonProps {
   children?: React.ReactNode;
   onClick: () => void;
-  variant?: 'default' | 'primary' | 'accent' | 'danger';
+  variant?: 'number' | 'operator' | 'function' | 'equals' | 'clear' | 'memory';
   className?: string;
-  colSpan?: number;
-  rowSpan?: number;
   icon?: React.ElementType;
-}) => {
+  wide?: boolean;
+}
+
+const CalcButton = ({ 
+  children, 
+  onClick, 
+  variant = 'number',
+  className,
+  icon: Icon,
+  wide
+}: CalcButtonProps) => {
   const { vibrate } = useMobileStore();
   
   const handleClick = () => {
@@ -39,30 +39,31 @@ const CalculatorButton = ({
   };
 
   const variantStyles = {
-    default: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-    primary: 'bg-primary text-primary-foreground hover:bg-primary/90',
-    accent: 'bg-accent text-accent-foreground hover:bg-accent/90',
-    danger: 'bg-destructive text-destructive-foreground hover:bg-destructive/90',
+    number: 'bg-gray-100 dark:bg-zinc-800 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-zinc-700 active:bg-gray-300 dark:active:bg-zinc-600',
+    operator: 'bg-blue-500 text-white hover:bg-blue-600 active:bg-blue-700 shadow-sm shadow-blue-500/20',
+    function: 'bg-gray-200 dark:bg-zinc-700 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-zinc-600 active:bg-gray-400 dark:active:bg-zinc-500',
+    equals: 'bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 shadow-sm shadow-blue-600/20',
+    clear: 'bg-red-500 text-white hover:bg-red-600 active:bg-red-700 shadow-sm shadow-red-500/20',
+    memory: 'bg-gray-100 dark:bg-zinc-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-zinc-700 text-xs',
   };
 
   return (
     <motion.button
-      whileTap={{ scale: 0.95 }}
+      whileTap={{ scale: 0.92 }}
+      transition={{ type: "spring", stiffness: 400, damping: 17 }}
       onClick={handleClick}
       className={cn(
-        'relative overflow-hidden rounded-2xl text-xl font-semibold shadow-sm',
-        'transition-all duration-150 active:scale-95',
-        'flex items-center justify-center gap-2',
-        'h-16 md:h-20',
+        'relative overflow-hidden rounded-2xl font-semibold select-none',
+        'transition-colors duration-150',
+        'flex items-center justify-center',
+        'h-16 md:h-[72px]',
+        wide ? 'col-span-2' : '',
         variantStyles[variant],
         className
       )}
-      style={{
-        gridColumn: colSpan > 1 ? `span ${colSpan}` : undefined,
-        gridRow: rowSpan > 1 ? `span ${rowSpan}` : undefined,
-      }}
     >
       {Icon && <Icon className="w-5 h-5" />}
+      {label && <span className="text-[10px] uppercase tracking-wider opacity-70">{label}</span>}
       {children}
     </motion.button>
   );
@@ -124,10 +125,10 @@ export default function Calculator() {
   return (
     <div className="h-full flex flex-col max-w-md mx-auto">
       {/* Display */}
-      <div className="flex-1 flex flex-col justify-end p-4 md:p-6 min-h-[150px]">
+      <div className="flex-1 flex flex-col justify-end p-5 md:p-6 min-h-[160px]">
         {/* Memory indicator */}
         {memory !== 0 && (
-          <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+          <div className="flex items-center gap-2 text-xs font-medium text-blue-500 dark:text-blue-400 mb-2">
             <Save className="w-3 h-3" />
             <span>M = {memory}</span>
           </div>
@@ -136,9 +137,9 @@ export default function Calculator() {
         {/* Expression preview */}
         {expression && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-muted-foreground text-lg md:text-xl text-right mb-2 font-mono"
+            className="text-gray-400 dark:text-gray-500 text-lg md:text-xl text-right mb-2 font-mono"
           >
             {expression}
           </motion.div>
@@ -147,109 +148,104 @@ export default function Calculator() {
         {/* Main display */}
         <motion.div
           key={display}
-          initial={{ scale: 0.98 }}
-          animate={{ scale: 1 }}
-          className="text-5xl md:text-6xl lg:text-7xl font-bold text-right text-foreground font-mono break-all"
+          initial={{ opacity: 0.7 }}
+          animate={{ opacity: 1 }}
+          className="text-5xl md:text-6xl lg:text-7xl font-light text-right text-gray-900 dark:text-white font-mono tracking-tight break-all leading-tight"
         >
           {display}
         </motion.div>
       </div>
 
       {/* Keypad */}
-      <div className="p-4 md:p-6 bg-card/50 rounded-t-3xl backdrop-blur-sm">
-        <div className="grid grid-cols-4 gap-3 md:gap-4">
-          {/* Row 1: Clear and memory */}
-          <CalculatorButton onClick={allClear} variant="danger">
-            AC
-          </CalculatorButton>
-          <CalculatorButton onClick={clear} variant="accent">
-            C
-          </CalculatorButton>
-          <CalculatorButton onClick={backspace} variant="accent" icon={Delete}>
-          </CalculatorButton>
-          <CalculatorButton onClick={() => inputOperator('÷')} variant="primary" icon={Divide}>
-          </CalculatorButton>
-
-          {/* Row 2: Memory operations */}
-          <CalculatorButton onClick={memoryClear} variant="accent" className="text-sm">
-            MC
-          </CalculatorButton>
-          <CalculatorButton onClick={memoryRecall} variant="accent" className="text-sm">
-            MR
-          </CalculatorButton>
-          <CalculatorButton onClick={memoryAdd} variant="accent" className="text-sm">
-            M+
-          </CalculatorButton>
-          <CalculatorButton onClick={memorySubtract} variant="accent" className="text-sm">
-            M-
-          </CalculatorButton>
-
-          {/* Row 3: Numbers 7-9 and multiply */}
-          <CalculatorButton onClick={() => inputDigit('7')}>
-            7
-          </CalculatorButton>
-          <CalculatorButton onClick={() => inputDigit('8')}>
-            8
-          </CalculatorButton>
-          <CalculatorButton onClick={() => inputDigit('9')}>
-            9
-          </CalculatorButton>
-          <CalculatorButton onClick={() => inputOperator('×')} variant="primary" icon={X}>
-          </CalculatorButton>
-
-          {/* Row 4: Numbers 4-6 and subtract */}
-          <CalculatorButton onClick={() => inputDigit('4')}>
-            4
-          </CalculatorButton>
-          <CalculatorButton onClick={() => inputDigit('5')}>
-            5
-          </CalculatorButton>
-          <CalculatorButton onClick={() => inputDigit('6')}>
-            6
-          </CalculatorButton>
-          <CalculatorButton onClick={() => inputOperator('-')} variant="primary" icon={Minus}>
-          </CalculatorButton>
-
-          {/* Row 5: Numbers 1-3 and add */}
-          <CalculatorButton onClick={() => inputDigit('1')}>
-            1
-          </CalculatorButton>
-          <CalculatorButton onClick={() => inputDigit('2')}>
-            2
-          </CalculatorButton>
-          <CalculatorButton onClick={() => inputDigit('3')}>
-            3
-          </CalculatorButton>
-          <CalculatorButton onClick={() => inputOperator('+')} variant="primary" icon={Plus}>
-          </CalculatorButton>
-
-          {/* Row 6: Percent, 0, decimal, equals */}
-          <CalculatorButton onClick={percentage} icon={Percent}>
-          </CalculatorButton>
-          <CalculatorButton onClick={() => inputDigit('0')}>
-            0
-          </CalculatorButton>
-          <CalculatorButton onClick={inputDecimal}>
-            .
-          </CalculatorButton>
-          <CalculatorButton onClick={calculate} variant="primary" icon={Equal}>
-          </CalculatorButton>
+      <div className="p-4 md:p-5 bg-white dark:bg-zinc-900 rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)] dark:shadow-[0_-4px_20px_rgba(0,0,0,0.2)]">
+        {/* Memory operations row */}
+        <div className="grid grid-cols-4 gap-2 mb-2">
+          <CalcButton onClick={memoryClear} variant="memory">MC</CalcButton>
+          <CalcButton onClick={memoryRecall} variant="memory">MR</CalcButton>
+          <CalcButton onClick={memoryAdd} variant="memory">M+</CalcButton>
+          <CalcButton onClick={memorySubtract} variant="memory">M-</CalcButton>
         </div>
 
-        {/* Advanced row */}
-        <div className="grid grid-cols-4 gap-3 md:gap-4 mt-3 md:mt-4">
-          <CalculatorButton onClick={toggleSign} variant="accent" className="text-sm">
+        {/* Main grid */}
+        <div className="grid grid-cols-4 gap-2.5 md:gap-3">
+          {/* Row 1 */}
+          <CalcButton onClick={allClear} variant="clear">
+            AC
+          </CalcButton>
+          <CalcButton onClick={clear} variant="function">
+            C
+          </CalcButton>
+          <CalcButton onClick={backspace} variant="function" icon={Delete}>
+          </CalcButton>
+          <CalcButton onClick={() => inputOperator('÷')} variant="operator" icon={Divide}>
+          </CalcButton>
+
+          {/* Row 2 */}
+          <CalcButton onClick={() => inputDigit('7')} variant="number">
+            7
+          </CalcButton>
+          <CalcButton onClick={() => inputDigit('8')} variant="number">
+            8
+          </CalcButton>
+          <CalcButton onClick={() => inputDigit('9')} variant="number">
+            9
+          </CalcButton>
+          <CalcButton onClick={() => inputOperator('×')} variant="operator" icon={X}>
+          </CalcButton>
+
+          {/* Row 3 */}
+          <CalcButton onClick={() => inputDigit('4')} variant="number">
+            4
+          </CalcButton>
+          <CalcButton onClick={() => inputDigit('5')} variant="number">
+            5
+          </CalcButton>
+          <CalcButton onClick={() => inputDigit('6')} variant="number">
+            6
+          </CalcButton>
+          <CalcButton onClick={() => inputOperator('-')} variant="operator" icon={Minus}>
+          </CalcButton>
+
+          {/* Row 4 */}
+          <CalcButton onClick={() => inputDigit('1')} variant="number">
+            1
+          </CalcButton>
+          <CalcButton onClick={() => inputDigit('2')} variant="number">
+            2
+          </CalcButton>
+          <CalcButton onClick={() => inputDigit('3')} variant="number">
+            3
+          </CalcButton>
+          <CalcButton onClick={() => inputOperator('+')} variant="operator" icon={Plus}>
+          </CalcButton>
+
+          {/* Row 5 */}
+          <CalcButton onClick={toggleSign} variant="function">
             +/−
-          </CalculatorButton>
-          <CalculatorButton onClick={square} variant="accent" className="text-sm">
+          </CalcButton>
+          <CalcButton onClick={() => inputDigit('0')} variant="number">
+            0
+          </CalcButton>
+          <CalcButton onClick={inputDecimal} variant="number">
+            .
+          </CalcButton>
+          <CalcButton onClick={calculate} variant="equals" icon={Equal}>
+          </CalcButton>
+        </div>
+
+        {/* Extra functions row */}
+        <div className="grid grid-cols-4 gap-2.5 md:gap-3 mt-2.5">
+          <CalcButton onClick={percentage} variant="function" icon={Percent}>
+          </CalcButton>
+          <CalcButton onClick={square} variant="function">
             x²
-          </CalculatorButton>
-          <CalculatorButton onClick={squareRoot} variant="accent" className="text-sm">
+          </CalcButton>
+          <CalcButton onClick={squareRoot} variant="function">
             √
-          </CalculatorButton>
-          <CalculatorButton onClick={() => inputOperator('^')} variant="accent" className="text-sm">
+          </CalcButton>
+          <CalcButton onClick={() => inputOperator('^')} variant="function">
             xʸ
-          </CalculatorButton>
+          </CalcButton>
         </div>
       </div>
     </div>

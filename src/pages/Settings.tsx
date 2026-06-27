@@ -201,7 +201,7 @@ export default function Settings() {
           <div className="bg-card rounded-2xl overflow-hidden">
             <div className="p-4 border-b border-border">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center text-white font-bold">
+                <div className="w-10 h-10 rounded-full bg-yellow-500 flex items-center justify-center text-white font-bold">
                   {level}
                 </div>
                 <div>
@@ -264,7 +264,7 @@ export default function Settings() {
           <div className="bg-card rounded-2xl overflow-hidden">
             <div className="p-4 border-b border-border">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-primary flex items-center justify-center">
                   <Calculator className="w-6 h-6 text-primary-foreground" />
                 </div>
                 <div>

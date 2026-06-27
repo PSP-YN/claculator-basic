@@ -15,13 +15,13 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
-    sourcemap: true,
+    sourcemap: false,
+    chunkSizeWarningLimit: 1000,
     rollupOptions: {
       output: {
         manualChunks: {
+          'vendor': ['react', 'react-dom', 'framer-motion', 'recharts'],
           'mathjs': ['mathjs'],
-          'recharts': ['recharts'],
-          'vendor': ['react', 'react-dom', 'framer-motion'],
         }
       }
     }

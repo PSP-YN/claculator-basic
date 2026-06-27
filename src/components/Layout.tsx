@@ -55,7 +55,7 @@ export default function Layout({ children }: LayoutProps) {
       <aside className="hidden md:flex flex-col w-20 lg:w-64 bg-card border-r border-border">
         <div className="p-4 border-b border-border">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
               <Calculator className="w-6 h-6 text-primary-foreground" />
             </div>
             <div className="hidden lg:block">
@@ -97,7 +97,7 @@ export default function Layout({ children }: LayoutProps) {
       <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-lg border-b border-border">
         <div className="flex items-center justify-between p-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
               <Calculator className="w-5 h-5 text-primary-foreground" />
             </div>
             <div>

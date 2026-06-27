@@ -51,31 +51,26 @@
   .theme-blue {
     --primary: 217 91% 60%;
     --primary-foreground: 210 40% 98%;
-    --accent: 217 91% 60%;
   }
 
   .theme-purple {
     --primary: 270 50% 50%;
     --primary-foreground: 210 40% 98%;
-    --accent: 270 50% 50%;
   }
 
   .theme-green {
     --primary: 142 76% 36%;
     --primary-foreground: 210 40% 98%;
-    --accent: 142 76% 36%;
   }
 
   .theme-orange {
     --primary: 24 95% 53%;
     --primary-foreground: 210 40% 98%;
-    --accent: 24 95% 53%;
   }
 
   .theme-pink {
     --primary: 330 81% 60%;
     --primary-foreground: 210 40% 98%;
-    --accent: 330 81% 60%;
   }
 }
 
@@ -111,20 +106,16 @@
   .calculator-btn:active::after {
     @apply bg-white/20;
   }
-  
-  .display-glow {
-    box-shadow: 0 0 30px rgba(var(--primary), 0.1);
-  }
-  
+
   .game-card {
-    @apply relative overflow-hidden rounded-xl bg-gradient-to-br from-card to-muted 
-           border border-border/50 shadow-lg hover:shadow-xl transition-all duration-300
-           hover:-translate-y-1;
+    @apply relative overflow-hidden rounded-xl bg-card 
+           border border-border/50 shadow-sm hover:shadow-md transition-all duration-200
+           hover:-translate-y-0.5;
   }
   
   .achievement-badge {
     @apply inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium
-           bg-gradient-to-r from-primary/20 to-accent/20 border border-primary/30;
+           bg-primary/10 border border-primary/20;
   }
 }
 
