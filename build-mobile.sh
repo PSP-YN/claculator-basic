@@ -57,10 +57,7 @@ if [ ! -f "release-key.keystore" ]; then
         -alias omniclalc \
         -keyalg RSA \
         -keysize 2048 \
-        -validity 10000 \
-        -storepass omniclalc123 \
-        -keypass omniclalc123 \
-        -dname "CN=OmniClalc, OU=Development, O=OmniClalc Inc, L=City, ST=State, C=US"
+        -validity 10000
     
     echo -e "${GREEN}✅ Keystore created${NC}"
     echo -e "${YELLOW}⚠️  IMPORTANT: Backup release-key.keystore file!${NC}"
@@ -148,5 +145,3 @@ echo "Commands:"
 echo "  Install APK: adb install $APK_PATH"
 echo "  Open Android Studio: npx cap open android"
 echo "  Open Xcode: npx cap open ios"
-echo ""
-echo "See DEPLOYMENT_GUIDE.md for complete deployment instructions."

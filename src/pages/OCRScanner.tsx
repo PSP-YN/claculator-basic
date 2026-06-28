@@ -70,19 +70,6 @@ export default function OCRScanner() {
       setIsProcessing(false);
       toast.success('Text recognized!');
     }, 2000);
-
-    /* 
-    // In production with Tesseract.js:
-    try {
-      const Tesseract = await import('tesseract.js');
-      const { data: { text } } = await Tesseract.recognize(image, 'eng');
-      setResult(text);
-    } catch (err) {
-      setError('Failed to process image');
-    } finally {
-      setIsProcessing(false);
-    }
-    */
   }, [image]);
 
   const clearImage = () => {

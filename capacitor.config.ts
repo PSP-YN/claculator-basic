@@ -32,14 +32,16 @@ const config: CapacitorConfig = {
       style: 'DARK',
     },
   },
-  android: {
-    buildOptions: {
-      keystorePath: 'release-key.keystore',
-      keystoreAlias: 'omniclalc',
-      keystorePassword: 'omniclalc123',
-      keystoreAliasPassword: 'omniclalc123',
+  ...(process.env.ANDROID_KEYSTORE_PATH && {
+    android: {
+      buildOptions: {
+        keystorePath: process.env.ANDROID_KEYSTORE_PATH,
+        keystoreAlias: process.env.ANDROID_KEYSTORE_ALIAS || 'omniclalc',
+        keystorePassword: process.env.ANDROID_KEYSTORE_PASSWORD,
+        keystoreAliasPassword: process.env.ANDROID_KEYSTORE_ALIAS_PASSWORD,
+      },
     },
-  },
+  }),
   ios: {
     contentInset: 'always',
   },

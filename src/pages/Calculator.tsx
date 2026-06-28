@@ -63,7 +63,6 @@ const CalcButton = ({
       )}
     >
       {Icon && <Icon className="w-5 h-5" />}
-      {label && <span className="text-[10px] uppercase tracking-wider opacity-70">{label}</span>}
       {children}
     </motion.button>
   );

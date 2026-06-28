@@ -305,18 +305,7 @@ export default function Programmer() {
             {digit}
           </motion.button>
         ))}
-        
-        {base === 'hex' && ['A', 'B', 'C', 'D', 'E', 'F'].map((digit) => (
-          <motion.button
-            key={digit}
-            whileTap={{ scale: 0.95 }}
-            onClick={() => handleDigit(digit)}
-            className="bg-secondary hover:bg-secondary/80 rounded-xl text-xl font-semibold h-14"
-          >
-            {digit}
-          </motion.button>
-        ))}
-        
+
         <motion.button
           whileTap={{ scale: 0.95 }}
           onClick={handleBackspace}
