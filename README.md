@@ -275,3 +275,11 @@ MIT License - feel free to use this project for personal or commercial purposes.
 ---
 
 Made with ❤️ for math enthusiasts
+
+
+## Project documentation
+
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md)
+- [Changelog](CHANGELOG.md)
